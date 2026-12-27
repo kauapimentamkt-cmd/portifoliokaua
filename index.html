@@ -109,23 +109,20 @@ header.br .lin{background:#0d12180f;box-shadow:inset 0 0 0 1px #0d121814}
 .mn{display:none;position:relative;width:46px;height:48px;margin-right:-8px;-webkit-tap-highlight-color:transparent}
 .mn i{position:absolute;left:9px;width:28px;height:3px;border-radius:3px;background:currentColor;transition:transform .4s cubic-bezier(.3,.7,.2,1),top .4s cubic-bezier(.3,.7,.2,1)}.mn i:first-child{top:17px}.mn i:last-child{top:28px}
 .mn[aria-expanded=true] i{top:22.500px}.mn[aria-expanded=true] i:first-child{transform:rotate(45deg)}.mn[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
-#menu{position:fixed;inset:0;z-index:19;visibility:hidden;opacity:0;overflow:auto;overscroll-behavior:contain;color:#0d1218;background:radial-gradient(70% 38% at 88% 6%,#d3fb1499,#d3fb1400),#ebe9e8f5;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:opacity .35s,visibility 0s .35s;display:flex;flex-direction:column;padding:104px var(--g) max(30px,env(safe-area-inset-bottom))}
-#menu.on{visibility:visible;opacity:1;transition:opacity .35s}
-#menu nav{display:flex;flex-direction:column;margin-bottom:auto}
-#menu nav a{display:block;padding:11px 0;font-size:clamp(33px,10vw,50px);line-height:1.12;letter-spacing:-.045em;text-decoration:none;border-bottom:1px solid #0d12181c;opacity:0;transform:translateY(22px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
-#menu.on nav a{opacity:1;transform:none;transition-delay:calc(var(--n)*55ms + 60ms)}
-#menu .pe{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:30px}#menu .pe>a:last-child{padding:12px 0;font-size:16px}
+#menu{position:fixed;z-index:19;top:86px;left:16px;right:16px;max-width:400px;margin-left:auto;max-height:calc(100svh - 104px);overflow:auto;border-radius:34px;padding:16px 0;color:#e9e6e1;background:#07090ceb;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffff14,0 30px 60px -24px #000000b3;transform-origin:calc(100% - 26px) 0;visibility:hidden;opacity:0;transform:translateY(-10px) scale(.96);transition:opacity .22s,transform .28s cubic-bezier(.3,.7,.2,1),visibility 0s .28s}
+#menu.on{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .45s cubic-bezier(.2,.9,.25,1)}
+#menu a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 26px;font-size:20px;letter-spacing:-.015em;text-decoration:none;transition:color .2s}#menu a:active{color:var(--lima)}@media(hover:hover){#menu a:hover{color:var(--lima)}}
+#menu a:focus-visible{outline-offset:-6px;border-radius:20px}
 @media(max-width:1100px){header nav{display:none}.mn{display:block}}@media(min-width:1101px){#menu{display:none}}@media(max-width:560px){header .dr>.b{display:none}header .dr{gap:6px}}
 /* volta para o mesmo ponto quando troca de idioma */
 .troca #ab{display:none}.troca .pal *{animation-delay:0s!important}
-@media(prefers-reduced-motion:reduce){#menu nav a{transition:none}}
 </style>
 <div id="ab" aria-hidden="true"><b><svg><use href="#lg"/></svg></b><span id="pc">0%</span></div>
 <header id="hd" class="br"><a class="l" href="#topo" aria-label="Kauã Pimenta, início"><svg aria-hidden="true"><use href="#lg"/></svg></a>
 <nav aria-label="Seções"><a href="#oque">O que faço</a><a href="#projetos">Projetos</a><a href="#quem">Quem sou eu</a><a href="#processo">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
 <div class="dr"><div class="lin" id="lin" role="group" aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.200h11M8 5.200V2.800M11.300 5.200c-1 4-4.300 7.600-8 9.300M5 8.300c1.200 2.600 3.500 4.900 6.200 6.200M12.500 21.500l4.600-10.300 4.600 10.300M14 18.300h6.200"/></svg><button type="button" data-l="en" lang="en" aria-label="English"><span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="cB"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#cB)"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="#c8283c" d="M0 0h24v1.850H0zM0 3.700h24v1.850H0zM0 7.400h24v1.850H0zM0 11.100h24v1.850H0zM0 14.800h24v1.850H0zM0 18.500h24v1.850H0zM0 22.200h24V24H0z"/><path fill="#36407f" d="M0 0h12v11.100H0z"/><path fill="none" stroke="#fff" stroke-width="1.100" stroke-linecap="round" stroke-dasharray="0 2.600" d="M3.500 2.500h8M4.800 5h6M3.500 7.500h8M2.200 5h.1"/></g></svg></span></button><button type="button" data-l="pt" lang="pt-BR" aria-label="Português"><span><svg viewBox="0 0 24 24" aria-hidden="true"><g clip-path="url(#cB)"><path fill="#2f9e44" d="M0 0h24v24H0z"/><path fill="#ffdf2b" d="m12 3.600 10.400 8.400L12 20.400 1.600 12z"/><circle cx="12" cy="12" r="4.700" fill="#21368f"/><path fill="none" stroke="#fff" stroke-width=".9" d="M7.500 11.200c3.200-.8 6.500.1 8.900 2.500"/></g></svg></span></button></div>
 <a class="b" href="https://wa.me/5524981100262">Chamar</a><button type="button" class="mn" id="mb" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu"><i></i><i></i></button></div></header>
-<div id="menu"><nav aria-label="Menu"><a href="#topo" style="--n:0">Início</a><a href="#oque" style="--n:1">O que faço</a><a href="#projetos" style="--n:2">Projetos</a><a href="#quem" style="--n:3">Quem sou eu</a><a href="#processo" style="--n:4">Como funciona</a><a href="#duvidas" style="--n:5">Dúvidas</a></nav><div class="pe"><a class="or" href="https://wa.me/5524981100262">Conversar no WhatsApp<i><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 13.500 13.500 4.500M6 4.500h7.500V12"/></svg></i></a><a href="https://instagram.com/eupimentaz" target="_blank" rel="noopener">Instagram</a></div></div>
+<nav id="menu" aria-label="Menu"><a href="#topo">Início</a><a href="#oque">O que faço</a><a href="#projetos">Projetos</a><a href="#quem">Quem sou eu</a><a href="#processo">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="https://wa.me/5524981100262">Contato<svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 13.500 13.500 4.500M6 4.500h7.500V12"/></svg></a></nav>
 
 <main>
 <style>
@@ -506,7 +503,8 @@ const ALVOS=['topo','seg','pense','projetos','quem','processo','duvidas','fim'];
   const u=new URL(location);u.hash='';if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');document.body.style.transition='opacity .22s';document.body.style.opacity=0;setTimeout(()=>location.replace(u),230)}});
 if(window.VOLTA){history.scrollRestoration='manual';const v=window.VOLTA,vai=()=>{const q=$(v.id).getBoundingClientRect();scrollTo({top:scrollY+q.top+q.height*v.f,behavior:'instant'})};vai();document.fonts&&document.fonts.ready.then(vai)}
 /* menu do celular */
-let menu=0;const abreMenu=v=>{menu=v;const b=$('mb');$('menu').classList.toggle('on',!!v);b.setAttribute('aria-expanded',!!v);b.setAttribute('aria-label',tr(v?'Fechar o menu':'Abrir o menu'));document.documentElement.style.overflow=v?'hidden':'';document.querySelector('main').inert=!!v};
+let menu=0;const abreMenu=v=>{menu=v;const b=$('mb');$('menu').classList.toggle('on',!!v);b.setAttribute('aria-expanded',!!v);b.setAttribute('aria-label',tr(v?'Fechar o menu':'Abrir o menu'));menuY=scrollY};let menuY=0;
+addEventListener('pointerdown',e=>{if(menu&&!e.target.closest('#menu,#mb,#lin'))abreMenu(0)});addEventListener('scroll',()=>{if(menu&&Math.abs(scrollY-menuY)>60)abreMenu(0)},{passive:true});
 $('mb').onclick=()=>abreMenu(!menu);$('menu').addEventListener('click',e=>{if(e.target.closest('a'))abreMenu(0)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu){abreMenu(0);$('mb').focus()}});matchMedia('(min-width:1101px)').addEventListener('change',e=>{if(e.matches&&menu)abreMenu(0)});
 
@@ -607,7 +605,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,gl_FragCoord.y)/D;p.y=S.y-p.y;float d=sd(
 let ys=0;$('hd').addEventListener('focusin',()=>$('hd').classList.remove('sobe'));const quadro=t=>{vidro(t);
  const h=innerHeight,s=t/1000,mv=calmo?0:1;sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
  const tp=$('topo'),r=tp.getBoundingClientRect(),p=cl(-r.top/((r.height-h)*.740741)),rol=-r.top/((r.height-h)/1.35);
- $('hd').classList.toggle('vidro',!menu&&p>=1&&r.bottom<40);$('hd').classList.toggle('br',menu||$('fim').getBoundingClientRect().top>56);{const v=scrollY;if(Math.abs(v-ys)>6){$('hd').classList.toggle('sobe',!menu&&v>ys&&p>=1);ys=v}}
+ $('hd').classList.toggle('vidro',p>=1&&r.bottom<40);$('hd').classList.toggle('br',$('fim').getBoundingClientRect().top>56);{const v=scrollY;if(Math.abs(v-ys)>6){$('hd').classList.toggle('sobe',!menu&&v>ys&&p>=1);ys=v}}
  /* fora do if: num pulo rápido o bloco também precisa chegar ao estado final */
   {const z=$('servicos'),u=(r.height-h)/1.35,q=-r.top/u+1.5,g=cl((q-2.55)/.3),a=su(2.15,2.24,q);z.style.opacity=a;z.style.visibility=a?'visible':'hidden';z.style.pointerEvents=q>2.4?'auto':'none';z.style.transform=g?`translateY(${-g*g*.15*u}px)`:'';z.style.boxShadow=g>0&&g<1?`0 ${Math.ceil((1-g)*(1-g)*.15*u)}px 0 var(--claro)`:'';
    /* cada peça entra na sua vez: título, cartão, abas, título, texto */
