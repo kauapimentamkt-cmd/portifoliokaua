@@ -11,3 +11,6 @@ No `index.html`, procure por:
 - `ZAP`: número do WhatsApp que recebe os contatos
 - `SERVICOS`: textos de Sites, Sistemas e IA
 - `PROJETOS`: lista de projetos, na ordem em que aparecem
+- `INGLES`: tradução. À esquerda o texto em português, à direita em inglês. Quando mudar um texto do site, mude a linha dele aqui também
+
+Versão em inglês: https://kauapimentamkt-cmd.github.io/portifoliokaua/?lang=en
