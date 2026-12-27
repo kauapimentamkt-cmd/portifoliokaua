@@ -151,6 +151,8 @@ header.br .lin{background:#0d12180f;box-shadow:inset 0 0 0 1px #0d121814}
 .lz i+i{width:max(34vw,46svh);height:max(26vw,40svh);left:max(9vw,60px);top:-3svh;background:radial-gradient(closest-side,#e6ff4dd0,#dcff2f66 45%,transparent)}
 @keyframes acende{from{opacity:0;scale:.6}}@keyframes pulsa{50%{opacity:.74;scale:1.05}}
 .eu img+img{position:absolute;inset:0;animation:acende2 1.5s 2.2s backwards,pulsa2 7s 3.7s ease-in-out infinite}@keyframes acende2{from{opacity:0}}@keyframes pulsa2{50%{opacity:.72}}
+/* passar o dedo ou o mouse revela a foto colorida num traço fino */
+.eu canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 56%,#000a 72%,#0003 87%,transparent 98%);mask:linear-gradient(#000 56%,#000a 72%,#0003 87%,transparent 98%)}.pal{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #porta{position:absolute;inset:0;z-index:4;background:linear-gradient(#fff,#e6eff8);opacity:0;pointer-events:none}
 /* no celular a abertura é só título e foto */
 @media(max-width:820px){.pal{--f:min(12.500vw,11svh);--t:max(88px,13svh);--c:min(28.5vw,15.5svh);--k:1.98}.pal .b{display:none}}
@@ -159,7 +161,7 @@ header.br .lin{background:#0d12180f;box-shadow:inset 0 0 0 1px #0d121814}
 <div class="lz" id="lz" aria-hidden="true"><i></i><i></i></div>
 <h1><span class="l1"><img src="img/tit5-l1.svg" width="3225" height="1330" alt="Explore meu" fetchpriority="high"></span> <span class="l2"><img src="img/tit5-l2.svg" width="2431" height="1330" alt="portfólio" fetchpriority="high"></span></h1>
 <script>if(window.EN)document.querySelectorAll('.pal h1 img').forEach((e,i)=>{e.src=e.src.replace('tit5-','tit5-en-');if(!i)e.width=2975})</script>
-<div class="eu" id="eu"><img src="img/eu-2.webp" srcset="img/eu-2-m.webp 900w,img/eu-2.webp 1500w" sizes="(max-width:820px) 150vw,60vw" width="1500" height="1223" alt="Kauã Pimenta de frente, em preto e branco, com o rosto na sombra" fetchpriority="high"><img src="img/eu-luz.webp" srcset="img/eu-luz-m.webp 900w,img/eu-luz.webp 1500w" sizes="(max-width:820px) 150vw,60vw" width="1500" height="1223" alt=""></div>
+<div class="eu" id="eu"><img src="img/eu-2.webp" srcset="img/eu-2-m.webp 900w,img/eu-2.webp 1500w" sizes="(max-width:820px) 150vw,60vw" width="1500" height="1223" alt="Kauã Pimenta de frente, em preto e branco, com o rosto na sombra" fetchpriority="high"><img src="img/eu-luz.webp" srcset="img/eu-luz-m.webp 900w,img/eu-luz.webp 1500w" sizes="(max-width:820px) 150vw,60vw" width="1500" height="1223" alt=""><canvas id="rv" aria-hidden="true"></canvas></div>
 <a class="b" href="#oque" aria-label="Ver o que faço"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 10M15 6.500V15H6.500"/></svg></a>
 <div id="porta"></div>
 </div></section>
@@ -521,6 +523,25 @@ document.querySelectorAll('.fx').forEach(e=>io.observe(e));
 const t0=performance.now(),cont=()=>{const p=cl((performance.now()-t0)/1150);$('pc').textContent=Math.round(p*100)+'%';if(p<1)requestAnimationFrame(cont)};cont();
 
 /* idioma: recarrega a página no outro idioma e volta para o mesmo ponto */
+/* revelar a foto: guarda os pontos por onde o dedo passou, cada um afina e some sozinho */
+(()=>{const c=$('rv'),x=c.getContext('2d'),eu=$('eu'),tp=$('topo'),VIDA=1800,im=new Image();let P=[],ult=null,on=0,k=1,mexeu=false;
+ const carrega=()=>{if(!im.src)im.src=innerWidth*Math.min(2,devicePixelRatio||1)>1100?'img/eu-cor.webp':'img/eu-cor-m.webp'};
+ if(document.readyState==='complete')carrega();else addEventListener('load',carrega);
+ const mede=()=>{const w=eu.offsetWidth,h=eu.offsetHeight;k=Math.min(Math.min(2,devicePixelRatio||1),1500/w);const W=Math.round(w*k),H=Math.round(h*k);if(c.width!==W||c.height!==H){c.width=W;c.height=H}};
+ /* raio em px de tela: fino no dedo e no mouse */
+ const RAIO=()=>innerWidth<=820?6.5:8;
+ const passo=t=>{x.globalCompositeOperation='source-over';x.clearRect(0,0,c.width,c.height);P=P.filter(p=>t-p.t<VIDA);if(!P.length){on=0;return}
+  const R=RAIO()*k;x.beginPath();for(const p of P){const v=(t-p.t)/VIDA,r=R*p.f*(1-v*v*v);if(r>.7){x.moveTo(p.x*k+r,p.y*k);x.arc(p.x*k,p.y*k,r,0,6.2832)}}x.fillStyle='#000';x.fill();
+  x.globalCompositeOperation='source-in';x.drawImage(im,0,0,c.width,c.height);requestAnimationFrame(passo)};
+ const ponto=(cx,cy)=>{if(!im.complete||!im.naturalWidth)return;const q=eu.getBoundingClientRect();if(q.bottom<0||!q.width)return;const e=q.width/eu.offsetWidth,a={x:(cx-q.left)/e,y:(cy-q.top)/e},t=performance.now();
+  if(!on)mede();const u=ult&&t-ult.t<140?ult:null,d=u?Math.hypot(a.x-u.x,a.y-u.y):0,n=u?Math.max(1,Math.ceil(d/1.4)):1,f=u?Math.min(1,u.f+d/90):.35;
+  for(let i=1;i<=n;i++){const z=i/n;P.push({x:u?u.x+(a.x-u.x)*z:a.x,y:u?u.y+(a.y-u.y)*z:a.y,t:u?u.t+(t-u.t)*z:t,f:u?u.f+(f-u.f)*z:f})}
+  if(P.length>2600)P.splice(0,P.length-2600);ult={...a,t,f};if(!on){on=1;requestAnimationFrame(passo)}};
+ tp.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(performance.now()>1500)mexeu=true;(e.getCoalescedEvents?.()||[e]).forEach(z=>ponto(z.clientX,z.clientY))}},{passive:true});
+ tp.addEventListener('touchstart',e=>{ult=null;mexeu=true;const z=e.touches[0];ponto(z.clientX,z.clientY)},{passive:true});
+ tp.addEventListener('touchmove',e=>{const z=e.touches[0];ponto(z.clientX,z.clientY)},{passive:true});
+ /* uma passada sozinha no começo, para a pessoa descobrir */
+ if(!calmo)im.addEventListener('load',()=>setTimeout(()=>{if(mexeu||scrollY>40)return;let i=0;const N=80,g=()=>{if(mexeu||i>N||scrollY>40)return;const z=i++/N,q=eu.getBoundingClientRect();ponto(q.left+q.width*(.38+.25*z),q.top+q.height*(.31+.055*Math.sin(z*9.4)));requestAnimationFrame(g)};g()},Math.max(300,3900-performance.now())))})();
 const ALVOS=['topo','seg','pense','projetos','quem','processo','duvidas','fim'];
 [...$('lin').querySelectorAll('button')].forEach(b=>{const en=b.dataset.l==='en';b.setAttribute('aria-pressed',en===!!window.EN);
  b.onclick=()=>{if(en===!!window.EN)return;let id='topo',f=0;ALVOS.forEach(k=>{const q=$(k).getBoundingClientRect();if(q.top<=1){id=k;f=-q.top/Math.max(1,q.height)}});
