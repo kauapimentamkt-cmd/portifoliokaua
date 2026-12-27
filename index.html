@@ -116,9 +116,9 @@ header .b,header nav{transition:background .3s,color .3s,transform .3s}header.br
 .lz i+i{width:max(34vw,46svh);height:max(26vw,40svh);left:max(9vw,60px);top:-3svh;background:radial-gradient(closest-side,#e6ff4dd0,#dcff2f66 45%,transparent)}
 @keyframes acende{from{opacity:0;scale:.6}}@keyframes pulsa{50%{opacity:.74;scale:1.05}}
 .eu img+img{position:absolute;inset:0;animation:acende2 1.5s 2.2s backwards,pulsa2 7s 3.7s ease-in-out infinite}@keyframes acende2{from{opacity:0}}@keyframes pulsa2{50%{opacity:.72}}
-.cu{display:none}
 #porta{position:absolute;inset:0;z-index:4;background:linear-gradient(#fff,#e6eff8);opacity:0;pointer-events:none}
-@media(max-width:820px){.pal{--f:min(13.300vw,11svh);--t:max(88px,13svh);--pe:128px}.pal .q{left:var(--g);right:auto;bottom:112px;width:auto;max-width:24em;padding-right:var(--g)}.pal .b{bottom:30px;width:60px;height:60px}.pal .o{left:calc(var(--g) + 74px);bottom:38px}.pal ul{bottom:26px;width:auto;font-size:15px;line-height:1.5;text-align:right}.lo{display:none}.cu{display:inline}.eu img{-webkit-mask:linear-gradient(#000 50%,#000a 66%,#0003 82%,transparent 94%);mask:linear-gradient(#000 50%,#000a 66%,#0003 82%,transparent 94%)}}
+/* no celular a abertura é só título e foto */
+@media(max-width:820px){.pal{--f:min(13.300vw,11svh);--t:max(88px,13svh)}.pal :is(.o,.b,.q,ul){display:none}}
 </style>
 <section id="topo" data-t="n"><div class="pal" id="pal">
 <div class="lz" id="lz" aria-hidden="true"><i></i><i></i></div>
@@ -127,7 +127,7 @@ header .b,header nav{transition:background .3s,color .3s,transform .3s}header.br
 <p class="o"><b>Kauã Pimenta</b>Angra dos Reis, RJ</p>
 <a class="b" href="#oque" aria-label="Ver o que faço"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 10M15 6.500V15H6.500"/></svg></a>
 <p class="q fx" data-d="2000">Crio sites que vendem e sistemas que trabalham pela sua empresa.</p>
-<ul><li>Sites</li><li>Sistemas</li><li><span class="lo">Inteligência artificial</span><span class="cu">IA</span></li></ul>
+<ul><li>Sites</li><li>Sistemas</li><li>Inteligência artificial</li></ul>
 <div id="porta"></div>
 </div></section>
 
